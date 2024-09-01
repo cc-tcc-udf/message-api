@@ -21,5 +21,18 @@ public class CourseDTO extends AbstractEntityDTO {
   private Long resp;
   private Long courseGroupId;
   private Boolean isGroup;
-  private List<Object> courses;
+  private List<SubCourseDTO> courses;
+
+  public CourseDTO(Course c) {
+    setId(c.getId());
+    setExcluded(c.getExcluded());
+    setCreated(c.getCreated());
+    setUpdated(c.getUpdated());
+    this.name = c.getName();
+    this.description = c.getDescription();
+    this.abbreviation = c.getAbbreviation();
+    this.resp = c.getResp();
+    this.courseGroupId = c.getCourseGroupId();
+    this.isGroup = c.getIsGroup();
+  }
 }
